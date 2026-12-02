@@ -1,6 +1,8 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
-  tanstackStart({
+  tanstackStart: {
+    server: { entry: "server" },
     prerender: { enabled: false },
-  })
+  },
+});
