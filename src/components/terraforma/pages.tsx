@@ -852,9 +852,9 @@ export function CareersPage() {
 }
 
 export function ContactPage() {
-  const mapQuery = encodeURIComponent("Bahria Enclave, Sector G, Islamabad, Pakistan");
+    const mapQuery = encodeURIComponent("33.685935,73.239428");
   // Keyless embed: no API key to leak, restrict or be billed for.
-  const mapUrl = `https://maps.google.com/maps?q=${mapQuery}&output=embed`;
+  const mapUrl = `https://maps.google.com/maps?q=${mapQuery}&z=17&output=embed`;
 
   return (
     <>
