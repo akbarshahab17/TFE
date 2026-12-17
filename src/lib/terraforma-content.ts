@@ -41,7 +41,7 @@ export const contactDetails = {
   contactEmail: "info@terraformapk.com",
   hrEmail: "hr@terraformapk.com",
   address: "Plaza 59, Office 302, Sector G, Bahria Enclave, Islamabad, Pakistan",
-  officeHours: "Monday to Saturday, 9:00 AM to 6:00 PM",
+    officeHours: "Monday to Friday, 9:00 AM to 5:00 PM",
 } as const;
 
 export const serviceAreas: { title: string; description: string; icon: LucideIcon }[] = [
