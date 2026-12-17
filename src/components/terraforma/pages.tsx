@@ -379,10 +379,12 @@ function PageCta({
   title,
   description,
   buttonLabel = "Request a Quote",
+  href,
 }: {
   title: string;
   description: string;
   buttonLabel?: string;
+  href?: string;
 }) {
   return (
     <section className="blue-panel py-14 text-primary-foreground sm:py-16">
@@ -392,7 +394,11 @@ function PageCta({
           <p className="mt-3 max-w-2xl text-sm leading-7 text-primary-foreground/80">{description}</p>
         </div>
         <Button asChild size="lg" variant="secondary" className="group w-fit gap-2">
-          <Link to="/contact">{buttonLabel}<ArrowRight size={16} className="transition-transform group-hover:translate-x-1" /></Link>
+          {href ? (
+            <a href={href}>{buttonLabel}<ArrowRight size={16} className="transition-transform group-hover:translate-x-1" /></a>
+          ) : (
+            <Link to="/contact">{buttonLabel}<ArrowRight size={16} className="transition-transform group-hover:translate-x-1" /></Link>
+          )}
         </Button>
       </div>
     </section>
@@ -846,11 +852,9 @@ export function CareersPage() {
 }
 
 export function ContactPage() {
-  const mapKey = import.meta.env["VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY"];
   const mapQuery = encodeURIComponent("Bahria Enclave, Sector G, Islamabad, Pakistan");
-  const mapUrl = mapKey
-    ? `https://www.google.com/maps/embed/v1/place?key=${mapKey}&q=${mapQuery}`
-    : `https://maps.google.com/maps?q=${mapQuery}&output=embed`;
+  // Keyless embed: no API key to leak, restrict or be billed for.
+  const mapUrl = `https://maps.google.com/maps?q=${mapQuery}&output=embed`;
 
   return (
     <>
@@ -869,7 +873,7 @@ export function ContactPage() {
           <Reveal><div className="space-y-5"><div id="office-map" className="overflow-hidden rounded-md border border-border bg-background shadow-sm"><iframe title="Map showing Bahria Enclave, Sector G, Islamabad" src={mapUrl} width="100%" height="380" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen className="block h-[19rem] w-full border-0" /></div><div className="grid gap-4 sm:grid-cols-2"><article className="border-t-2 border-bright-blue bg-background p-5"><span className="grid h-10 w-10 place-items-center rounded-md bg-light-blue text-bright-blue"><Clock3 size={19} /></span><h3 className="mt-4 font-display text-base font-semibold text-deep-blue">Office hours</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{contactDetails.officeHours}</p><p className="mt-1 text-xs text-muted-foreground">Editable placeholder</p></article><article className="border-t-2 border-bright-blue bg-background p-5"><span className="grid h-10 w-10 place-items-center rounded-md bg-light-blue text-bright-blue"><MapPin size={19} /></span><h3 className="mt-4 font-display text-base font-semibold text-deep-blue">Visit our office</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{contactDetails.address}</p></article></div></div></Reveal>
         </div>
       </section>
-      <PageCta title="Prefer to speak with someone?" description={`Call Terraforma Engineering on ${contactDetails.phone} during office hours.`} buttonLabel="Call Terraforma" />
+      <PageCta title="Prefer to speak with someone?" description={`Call Terraforma Engineering on ${contactDetails.phone} during office hours.`} buttonLabel="Call Terraforma" href={contactDetails.phoneHref} />
     </>
   );
 }

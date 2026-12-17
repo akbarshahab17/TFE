@@ -37,7 +37,7 @@ export const photos = {
 export const contactDetails = {
   phone: "051-6128756",
   phoneHref: "tel:0516128756",
-  topEmail: "ino@terraformapk.com",
+  topEmail: "info@terraformapk.com",
   contactEmail: "info@terraformapk.com",
   hrEmail: "hr@terraformapk.com",
   address: "Plaza 59, Office 302, Sector G, Bahria Enclave, Islamabad, Pakistan",
